@@ -1,0 +1,19 @@
+[
+{
+  "active": "true",
+  "id": "1",
+  "name": "Alice"
+}
+,
+{
+  "active": "false",
+  "id": "2",
+  "name": "Bob"
+}
+,
+{
+  "active": "true",
+  "id": "3",
+  "name": "Charlie"
+}
+]
