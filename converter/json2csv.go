@@ -13,13 +13,13 @@ import (
 // The headers are determined from the keys of the first object in the array.
 func JSONToCSV(r io.Reader, w io.Writer) error {
 	dec := json.NewDecoder(r)
-	
+
 	// Read open bracket
 	t, err := dec.Token()
 	if err != nil {
 		return fmt.Errorf("error reading start token: %w", err)
 	}
-	
+
 	delim, ok := t.(json.Delim)
 	if !ok || delim != '[' {
 		// If not an array, maybe it's just a single object?
@@ -45,7 +45,7 @@ func JSONToCSV(r io.Reader, w io.Writer) error {
 				headers = append(headers, k)
 			}
 			sort.Strings(headers) // Sort for deterministic output
-			
+
 			if err := csvWriter.Write(headers); err != nil {
 				return fmt.Errorf("error writing headers: %w", err)
 			}
@@ -72,8 +72,6 @@ func JSONToCSV(r io.Reader, w io.Writer) error {
 				}
 			case bool:
 				record[i] = fmt.Sprintf("%t", v)
-			case nil:
-				record[i] = ""
 			default:
 				// For complex types (arrays/objects), json stringify them or just %v
 				// %v is usually safer for simple dump
